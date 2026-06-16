@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学中文 · Chinese Practice</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>学中文 <span class="subtitle">Chinese Practice</span></h1>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="vocab">Vocabulary</button>
+      <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+      <button class="tab-btn" data-tab="translate">Translate</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ VOCABULARY ============ -->
+    <section id="vocab" class="tab-panel active">
+      <h2>My Words</h2>
+      <form id="word-form" class="card form">
+        <div class="field">
+          <label for="hanzi">Hanzi 汉字 <span class="req">*</span></label>
+          <input id="hanzi" type="text" autocomplete="off" placeholder="你好" required />
+        </div>
+        <div class="field">
+          <label for="pinyin">Pinyin</label>
+          <input id="pinyin" type="text" autocomplete="off" placeholder="nǐ hǎo" />
+        </div>
+        <div class="field">
+          <label for="english">English <span class="req">*</span></label>
+          <input id="english" type="text" autocomplete="off" placeholder="hello" required />
+        </div>
+        <div class="field">
+          <label for="notes">Notes</label>
+          <input id="notes" type="text" autocomplete="off" placeholder="greeting, informal" />
+        </div>
+        <button type="submit" class="btn primary" id="word-submit">Add word</button>
+        <button type="button" class="btn ghost" id="word-cancel" hidden>Cancel</button>
+      </form>
+
+      <div class="list-controls">
+        <input id="search" type="search" placeholder="Search words…" />
+        <span class="count" id="word-count">0 words</span>
+      </div>
+
+      <ul id="word-list" class="word-list"></ul>
+      <p id="vocab-empty" class="empty">No words yet. Add your first one above!</p>
+    </section>
+
+    <!-- ============ FLASHCARDS ============ -->
+    <section id="flashcards" class="tab-panel">
+      <h2>Flashcards</h2>
+      <div class="flash-controls">
+        <label class="toggle">
+          Show first:
+          <select id="flash-front">
+            <option value="english">English</option>
+            <option value="hanzi">Hanzi</option>
+            <option value="pinyin">Pinyin</option>
+          </select>
+        </label>
+        <button class="btn" id="flash-shuffle">Shuffle &amp; restart</button>
+      </div>
+
+      <div id="flash-area">
+        <div id="flashcard" class="flashcard">
+          <div class="flash-progress" id="flash-progress"></div>
+          <div class="flash-content" id="flash-content">Front</div>
+          <p class="flash-hint">Click the card to flip</p>
+        </div>
+        <div class="flash-grade">
+          <button class="btn bad" id="flash-again">Need practice</button>
+          <button class="btn good" id="flash-known">I knew it</button>
+        </div>
+        <p class="flash-stats" id="flash-stats"></p>
+      </div>
+      <p id="flash-empty" class="empty" hidden>Add some words on the Vocabulary tab to start reviewing.</p>
+    </section>
+
+    <!-- ============ TRANSLATE ============ -->
+    <section id="translate" class="tab-panel">
+      <h2>Translate to Hanzi</h2>
+      <p class="muted">Read the English sentence, write it in hanzi, then reveal the answer to check yourself.</p>
+
+      <details class="card">
+        <summary>Add a sentence to practice</summary>
+        <form id="sentence-form" class="form">
+          <div class="field">
+            <label for="s-english">English sentence <span class="req">*</span></label>
+            <input id="s-english" type="text" autocomplete="off" placeholder="I would like a cup of tea." required />
+          </div>
+          <div class="field">
+            <label for="s-hanzi">Hanzi answer <span class="req">*</span></label>
+            <input id="s-hanzi" type="text" autocomplete="off" placeholder="我想要一杯茶。" required />
+          </div>
+          <div class="field">
+            <label for="s-pinyin">Pinyin (optional)</label>
+            <input id="s-pinyin" type="text" autocomplete="off" placeholder="wǒ xiǎng yào yì bēi chá." />
+          </div>
+          <button type="submit" class="btn primary">Add sentence</button>
+        </form>
+      </details>
+
+      <div id="translate-area">
+        <div class="card prompt-card">
+          <span class="label">English</span>
+          <p class="prompt" id="t-english">—</p>
+        </div>
+        <textarea id="t-answer" class="answer-input" rows="2" placeholder="Type the hanzi here…"></textarea>
+        <div class="translate-actions">
+          <button class="btn primary" id="t-reveal">Reveal answer</button>
+          <button class="btn" id="t-next">Next sentence →</button>
+        </div>
+        <div id="t-result" class="result card" hidden>
+          <div><span class="label">Expected hanzi</span><p class="answer-hanzi" id="t-expected">—</p></div>
+          <div id="t-pinyin-wrap"><span class="label">Pinyin</span><p class="answer-pinyin" id="t-expected-pinyin">—</p></div>
+          <div class="self-grade">
+            <span>How did you do?</span>
+            <button class="btn bad" id="t-wrong">Missed it</button>
+            <button class="btn good" id="t-right">Got it</button>
+          </div>
+        </div>
+        <p class="translate-progress" id="t-progress"></p>
+      </div>
+      <p id="translate-empty" class="empty" hidden>No sentences yet. Add one above to begin.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Saved locally in your browser.</span>
+    <button class="btn ghost small" id="export-data">Export data</button>
+    <button class="btn ghost small" id="import-data">Import data</button>
+    <input type="file" id="import-file" accept="application/json" hidden />
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
